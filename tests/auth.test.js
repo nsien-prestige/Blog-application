@@ -2,13 +2,13 @@ const supertest = require('supertest')
 const app = require('../app')
 const { connect, clear, close } = require('./mockDB')
 
+jest.setTimeout(30000)
 
 beforeAll( async () => await connect() )
 
 afterEach( async () => await clear() )
 
 afterAll( async () => await close() )
-
 
 describe('Auth API Tests', () => {
     it('Signup - should register a new user', async () =>{
@@ -45,6 +45,7 @@ describe('Auth API Tests', () => {
 
         expect(res.statusCode).toBe(400)
         expect(res.body.error).toMatch(/Email is invalid/)
+
     })
 
     it('Signup - should not register a user with an existing email', async () => {
@@ -69,6 +70,7 @@ describe('Auth API Tests', () => {
 
         expect(res.statusCode).toBe(400)
         expect(res.body.error).toMatch(/User already exists/)
+
     })
 
     it('Login - should login a user with the right credentials', async () => {
@@ -119,6 +121,7 @@ describe('Auth API Tests', () => {
 
         expect(res.statusCode).toBe(401)
         expect(res.body.error).toMatch(/Invalid email or password/)
+
     })
 
     it('Login - should not login a user with a non-existent email', async () => {
@@ -141,6 +144,7 @@ describe('Auth API Tests', () => {
 
         expect(res.statusCode).toBe(404)
         expect(res.body.error).toMatch(/User does not exist/)
+
     })
 
 })

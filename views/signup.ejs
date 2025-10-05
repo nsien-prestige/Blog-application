@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - InsightHub</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">InsightHub</div>
+    </header>
+
+    <main class="auth-page">
+        <h1>Create Your Account</h1>
+        <form action="/api/auth/signup" method="POST" class="auth-form" id="signupForm">
+            <input type="text" id="firstName" name="first_name" placeholder="First Name" required>
+            <input type="text" id="lastName" name="last_name" placeholder="Last Name" required>
+            <input type="email" id="email" name="email" placeholder="Email Address" required>
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <button class="btn primary" type="submit">Sign Up</button>
+        </form>
+
+        <p>Already have an account? <a href="/login">Log In</a></p>
+    </main>
+
+    <script src="/js/signup.js"></script>
+
+</body>
+</html>

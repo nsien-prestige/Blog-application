@@ -11,6 +11,13 @@ const SignupController = async (req, res) => {
         });
 
     } catch (err) {
+        if (err.message === 'User already exists') {
+            return res.status(400).json({
+                message: 'User already exists. Please log in instead.',
+                error: err.message
+            })
+        }
+
         return res.status(400).json({
             message: 'Error creating user',
             error: err.message
@@ -31,14 +38,16 @@ const LoginController = async (req, res) => {
     } catch (err) {
         if (err.message === 'Invalid email or password') {
             return res.status(401).json({
-                message: 'Invalid email or password',
+                message: 'Invalid email or password. Please try again.',
                 error: err.message
             })
+
         } else if (err.message === 'User does not exist') {
             return res.status(404).json({
-                message: 'User does not exist',
+                message: 'No account found with that email. Please sign up first.',
                 error: err.message
             })
+
         } else {
             return res.status(400).json({
                 message: 'Error logging in',

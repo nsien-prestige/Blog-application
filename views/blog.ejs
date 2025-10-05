@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs - InsightHub</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script defer src="/js/blogs.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">InsightHub</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/blogs" class="active">Blogs</a></li>
+                <li><a href="/create-blog" id="createBlogLink" style="display:none;">Create Blog</a></li>
+                <li><a href="#" id="logoutBtn" style="display:none;">Logout</a></li>
+                <li><a href="/login" id="loginLink">Login</a></li>
+                <li><a href="/signup" id="signupLink">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="blog-page">
+        <section class="blogs-header">
+            <h1>Discover Inspiring Blogs</h1>
+            <p>Read insights, stories, and experiences shared by the InsightHub community.</p>
+            <button id="createBlogBtn" class="btn primary" style="display:none;">Create New Blog</button>
+        </section>
+
+        <div id="blogs-container" class="blogs-container">
+            <p>Loading blogs...</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 InsightHub. All rights reserved.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Blog - InsightHub</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">InsightHub</div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/blogs">Blogs</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <a href="/login" class="btn login">Log In</a>
+            <a href="/signup" class="btn signup">Sign Up</a>
+        </div>
+    </header>
+
+    <main class="create-blog-page">
+        <section class="create-blog-container">
+            <h1>Create a New Blog Post</h1>
+            <p class="subtext">Share your thoughts and experiences with the world 🌍</p>
+
+            <form id="createBlogForm" class="blog-form">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" placeholder="Enter blog title" required>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="Write a short summary" rows="3"></textarea>
+
+                <label for="body">Body</label>
+                <textarea id="body" name="body" placeholder="Start writing your blog content..." rows="10" required></textarea>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tags">Tags</label>
+                        <input type="text" id="tags" name="tags" placeholder="e.g. lifestyle, productivity, tech">
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <select id="state" name="state">
+                            <option value="draft">Save as Draft</option>
+                            <option value="published">Publish</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn primary full-width">Create Blog</button>
+            </form>
+
+            <p id="message" class="form-message"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 InsightHub. All rights reserved.</p>
+    </footer>
+
+    <script src="/js/create-blog.js"></script>
+</body>
+</html>
